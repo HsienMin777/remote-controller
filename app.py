@@ -6,12 +6,10 @@ import os
 import socket
 
 #LINE Bot
-from linebot import LineBotApi, WebhookHandler
-from linebot.exceptions import InvalidSignatureError
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
+from linebot import LineBotApi
+from linebot.models import TextSendMessage
 
 # 爬蟲
-import json
 import requests
 from bs4 import BeautifulSoup
 
@@ -39,12 +37,6 @@ import time
 from flask import Flask, render_template_string
 from flask_socketio import SocketIO
 
-# ChatGPT
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 
 app = Flask(__name__)
