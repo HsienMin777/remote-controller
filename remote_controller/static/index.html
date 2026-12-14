@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Remote Controller</title>
+</head>
+<body>
+    <!-- 配對畫面 -->
+    <section id="pairView" class="pair-view" hidden>
+        <div class="pair-card">
+            <h1>Remote Controller</h1>
+            <p>輸入電腦終端機顯示的 6 位數配對碼</p>
+            <form id="pairForm">
+                <input id="pairCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="配對碼" required>
+                <button type="submit" class="primary">配對</button>
+            </form>
+            <p id="pairError" class="error" role="alert"></p>
+        </div>
+    </section>
+
+    <!-- 主畫面 -->
+    <main id="appView" hidden>
+        <header class="topbar">
+            <span id="statusDot" class="dot" aria-hidden="true"></span>
+            <span id="hostName">連線中…</span>
+            <button id="menuBtn" class="ghost" aria-label="設定">⚙︎</button>
+        </header>
+
+        <section id="tab-touchpad" class="tab active">
+            <div id="touchpad" class="touchpad" aria-label="觸控板">
+                <div class="touchpad-hint">單指移動・點一下＝左鍵<br>雙指點＝右鍵・雙指滑動＝捲動<br>長按後移動＝拖曳</div>
+            </div>
+            <div class="mouse-buttons">
+                <button data-click="left">左鍵</button>
+                <button data-click="middle">中鍵</button>
+                <button data-click="right">右鍵</button>
+            </div>
+        </section>
+
+        <section id="tab-keyboard" class="tab">
+            <form id="typeForm" class="type-form">
+                <textarea id="typeText" rows="4" maxlength="2000" placeholder="在這裡輸入文字（支援中文），送出後會貼到電腦目前的游標位置"></textarea>
+                <label class="checkbox"><input type="checkbox" id="typeEnter"> 送出後按 Enter</label>
+                <button type="submit" class="primary">送到電腦</button>
+            </form>
+            <div class="key-grid">
+                <button data-key="escape">Esc</button><button data-key="tab">Tab</button><button data-key="backspace">⌫</button><button data-key="enter">Enter</button>
+                <button data-key="copy">複製</button><button data-key="paste">貼上</button><button data-key="undo">復原</button><button data-key="alt_tab">切換視窗</button>
+                <button data-key="new_tab">新分頁</button><button data-key="close_tab">關分頁</button><button data-key="show_desktop">桌面</button><button data-key="fullscreen">全螢幕</button>
+                <span></span><button data-key="up">↑</button><span></span><span></span>
+                <button data-key="left">←</button><button data-key="down">↓</button><button data-key="right">→</button><button data-key="space">Space</button>
+            </div>
+        </section>
+
+        <section id="tab-media" class="tab">
+            <h2>多媒體</h2>
+            <div class="big-grid">
+                <button data-key="prev_track">⏮</button><button data-key="play_pause">⏯</button><button data-key="next_track">⏭</button>
+                <button data-key="volume_down">🔉</button><button data-key="mute">🔇</button><button data-key="volume_up">🔊</button>
+            </div>
+            <h2>簡報</h2>
+            <div class="big-grid">
+                <button data-key="slide_prev">◀ 上一頁</button><button data-key="slideshow_start">▶ 開始放映</button><button data-key="slide_next">下一頁 ▶</button>
+            </div>
+        </section>
+
+        <section id="tab-system" class="tab">
+            <form id="urlForm" class="row">
+                <input id="urlInput" type="url" inputmode="url" placeholder="https://www.google.com" aria-label="網址">
+                <button type="submit" class="primary">開啟</button>
+            </form>
+            <div class="big-grid two">
+                <button id="lockBtn">🔒 鎖定螢幕</button>
+                <button id="shutdownBtn" class="danger">⏻ 60 秒後關機</button>
+                <button id="cancelShutdownBtn">取消關機</button>
+                <button id="newsBtn">📰 即時新聞</button>
+            </div>
+            <ul id="newsList" class="news-list"></ul>
+            <button id="lineNewsBtn" hidden>推播新聞到 LINE</button>
+        </section>
+
+        <nav class="tabbar">
+            <button data-tab="touchpad" class="active">🖱️<span>觸控板</span></button>
+            <button data-tab="keyboard">⌨️<span>鍵盤</span></button>
+            <button data-tab="media">🎵<span>媒體</span></button>
+            <button data-tab="system">⚙️<span>系統</span></button>
+        </nav>
+    </main>
+
+    <dialog id="settingsDialog">
+        <form method="dialog">
+            <h2>設定</h2>
+            <label>滑鼠靈敏度 <output id="sensValue">1.5</output>
+                <input id="sensitivity" type="range" min="0.5" max="4" step="0.1" value="1.5">
+            </label>
+            <label class="checkbox"><input type="checkbox" id="naturalScroll"> 自然捲動（反轉方向）</label>
+            <label class="checkbox"><input type="checkbox" id="haptics" checked> 震動回饋</label>
+            <p id="deviceInfo" class="muted"></p>
+            <div class="row">
+                <button type="button" id="revokeBtn" class="danger">登出所有裝置</button>
+                <button value="close" class="primary">完成</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

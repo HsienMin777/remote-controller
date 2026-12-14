@@ -1,0 +1,12 @@
+flask>=3.0
+flask-socketio>=5.3
+simple-websocket>=1.0
+pyautogui>=0.9.54
+pyperclip>=1.8
+python-dotenv>=1.0
+requests>=2.31
+beautifulsoup4>=4.12
+# 選用：終端機顯示配對 QR code
+qrcode>=7.4
+# 選用：LINE 推播（設定 LINE_CHANNEL_ACCESS_TOKEN / LINE_USER_ID 後啟用）
+line-bot-sdk>=3.0
